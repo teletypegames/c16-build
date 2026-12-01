@@ -14,7 +14,7 @@ and TED registers. What differs is the memory and the emulator model
   marker (`platform: c16`): the full pipeline (version → build → package → upload → publish)
   is served by the update server's Woodpecker configuration extension — preview it with
   `curl "https://teletypegames.org/build/config?platform=c16"`.
-- `metadata.json` (written by New Game, not kept here) — catalog metadata; the `version` field drives
+- `we.metadata.json` (written by New Game, not kept here) — catalog metadata; the `version` field drives
   the pipeline's version step, the rest (`name`, `title`, `author`, `desc`, `site`,
   `repo`, `license`) goes into the catalog (`site` becomes the "Source Code", `repo` the
   "Repository" external link).
@@ -26,7 +26,7 @@ and TED registers. What differs is the memory and the emulator model
   copies from this repo: the Makefile, the VS Code tasks and `hello/main.asm` as
   `main.asm`, so a new project builds (`make build`, or the served pipeline's
   `acme -f cbm -o <name>.prg main.asm`) and runs (`make run`) right away.
-  The toolbox writes the marker, `metadata.json` and `README.md` itself.
+  The toolbox writes the marker, `we.metadata.json` and `README.md` itself.
 
 ## Dev container
 
@@ -59,7 +59,7 @@ checks a project against it. `check` assembles the program; the web version is t
 
 1. Copy `example-makefile.make` to `Makefile`, set `PROJECT` (and
    `TARGET` if the .prg name differs from `$(PROJECT).prg`).
-2. Create `metadata.json` (the keys above) and fill it in;
+2. Create `we.metadata.json` (the keys above) and fill it in;
    `name` must match `PROJECT`.
 3. Create `.woodpecker.yaml` with the line `platform: c16` (add `name:` when the
    software name differs from the repo name; `media: d64` ships a disk).
