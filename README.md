@@ -17,7 +17,8 @@ and TED registers. What differs is the memory and the emulator model
 - `we.metadata.json` (written by New Game, not kept here) — catalog metadata; the `version` field drives
   the pipeline's version step, the rest (`name`, `title`, `author`, `desc`, `site`,
   `repo`, `license`) goes into the catalog (`site` becomes the "Source Code", `repo` the
-  "Repository" external link).
+  "Repository" external link). `tags` holds the catalog's named tags (`{ "origin": "original", "content": "ai_assisted" }`
+  on teletypegames.org; a tag left out keeps its catalog value).
 - `example-tasks.json` — VS Code `.vscode/tasks.json`: the make targets as
   `warpengine` tasks (`build`, `clean`, `rebuild`, and `run (VICE)` in a local
   `xplus4 -model c16`).
